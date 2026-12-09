@@ -433,7 +433,8 @@
       'work': new THREE.BoxGeometry(1.5, 1.5, 1.5),
       'domain': new THREE.TorusGeometry(0.8, 0.4, 32, 32),
       'timeline': new THREE.ConeGeometry(1.2, 1.8, 4),
-      'reveal': new THREE.IcosahedronGeometry(1.2, 0)
+      'reveal': new THREE.IcosahedronGeometry(1.2, 0),
+      'stack': new THREE.BoxGeometry(1.9, 0.22, 1.35)
     };
 
     guideMesh = new THREE.Mesh(guideGeometries['hero'], material);
@@ -476,7 +477,8 @@
       { id: 'work',     text: 'The Work. Shipped. Deployed. Trusted by actual organizations. Geometry approved.' },
       { id: 'domain',   text: 'The Domain. Tools used in production — not just listed on a résumé.' },
       { id: 'timeline', text: 'The Timeline. A documented pattern of showing up and doing things.' },
-      { id: 'reveal',   text: 'The Reveal. One developer. Whole product, ground up. No outsourcing. No raccoons.' }
+      { id: 'reveal',   text: 'The Reveal. One developer. Whole product, ground up. No outsourcing. No raccoons.' },
+      { id: 'stack',    text: 'The Board. Five layers. Take it apart, put it back, walk in.' }
     ];
 
     var currentSection = '';
@@ -485,7 +487,7 @@
     var observer = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {
         if (entry.isIntersecting) {
-          var id = entry.target.id;
+          var id = entry.target.getAttribute('data-guide') || entry.target.id;
           if (id !== currentSection) {
             currentSection = id;
             var secData = sections.find(function(s) { return s.id === id; });
@@ -533,7 +535,7 @@
     }, { threshold: 0.4 });
 
     sections.forEach(function(sec) {
-      var el = document.getElementById(sec.id);
+      var el = document.querySelector('[data-guide="' + sec.id + '"]') || document.getElementById(sec.id);
       if (el) observer.observe(el);
     });
 
@@ -616,7 +618,7 @@
 
     var SELECTORS = [
       '.project', '.capability', '.t-entry',
-      '#work h2', '#domain h2', '#timeline h2',
+      '#work h2', '#domain h2', '#timeline h2', '#stack h2',
       '.reveal-text', '#tagline'
     ].join(', ');
 

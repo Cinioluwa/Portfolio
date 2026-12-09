@@ -32,6 +32,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="depth.css">
 
   <script type="application/ld+json">
   {
@@ -288,17 +289,49 @@
 
         <!-- Photo — develops from B&W as it enters the viewport -->
         <div class="profile-photo-wrap" id="profile-photo-wrap">
-          <img
-            src="images/user.jpg"
-            alt="Covenant Adeogo"
-            class="profile-photo"
-            width="340"
-            height="453"
-            loading="lazy"
-          >
+          <div class="photo-frame">
+            <img
+              src="images/user.jpg"
+              alt="Covenant Adeogo"
+              class="profile-photo"
+              width="340"
+              height="453"
+              loading="lazy"
+            >
+            <img class="photo-layer photo-bg" src="images/layers/user-bg.webp" alt="" aria-hidden="true" width="531" height="895" loading="lazy" decoding="async">
+            <img class="photo-layer photo-subject" src="images/layers/user-subject.webp" alt="" aria-hidden="true" width="531" height="895" loading="lazy" decoding="async">
+          </div>
           <p class="profile-photo-caption">Covenant Adeogo, 2025</p>
         </div>
 
+      </div>
+    </section>
+
+    <!-- ── V. THE BOARD ── -->
+    <section id="stack" aria-labelledby="stack-heading">
+      <span class="section-label" aria-hidden="true">V. The Board</span>
+      <div class="stack-stage" data-guide="stack">
+        <div class="stack-copy">
+          <p class="stack-kicker">V. Teardown</p>
+          <h2 id="stack-heading">This site has layers</h2>
+          <div class="stack-lines">
+            <p class="stack-line">So do ogres. Keep scrolling and it comes apart.</p>
+            <p class="stack-line">Five layers, 1.6&nbsp;mm thick. Each one is something you can touch on the 3D version.</p>
+            <p class="stack-line">Stacked back up, it is a city. Every chip on it opens a datasheet.</p>
+          </div>
+          <a class="stack-cta" href="3d/">Enter the board <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="stack-view" aria-hidden="true">
+          <div class="stack-iso"></div>
+        </div>
+        <ol class="stack-legend">
+          <li><b aria-hidden="true">1</b><span class="sl-name">Silkscreen</span><span class="sl-spec">10 &micro;m</span><em>The labels. Six parts, six datasheets.</em></li>
+          <li><b aria-hidden="true">2</b><span class="sl-name">Solder mask</span><span class="sl-spec">25 &micro;m</span><em>The coat. Hides 18 things to find.</em></li>
+          <li><b aria-hidden="true">3</b><span class="sl-name">Top copper</span><span class="sl-spec">35 &micro;m</span><em>The signals. A bus with 8 stops: the timeline.</em></li>
+          <li><b aria-hidden="true">4</b><span class="sl-name">FR-4 core</span><span class="sl-spec">1.5 mm</span><em>The substrate. CompEng, Covenant University.</em></li>
+          <li><b aria-hidden="true">5</b><span class="sl-name">Bottom copper</span><span class="sl-spec">35 &micro;m</span><em>Ground plane. Every signal needs a way home. Mine is backend.</em></li>
+        </ol>
+        <p class="stack-block" aria-hidden="true">DWG CA-01 &middot; 2-layer FR-4 &middot; 1.6 mm &middot; View: <span data-stack-view>ASSEMBLED</span></p>
       </div>
     </section>
 
@@ -316,6 +349,7 @@
     <a href="#domain" data-label="DOMAIN" aria-label="Jump to What I Do"></a>
     <a href="#timeline" data-label="TIMELINE" aria-label="Jump to Timeline"></a>
     <a href="#reveal" data-label="PERSON" aria-label="Jump to The Person"></a>
+    <a href="#stack" data-label="BOARD" aria-label="Jump to The Board"></a>
   </nav>
 
   <span class="visually-hidden" style="display:none">
@@ -324,6 +358,7 @@
 
   <!-- Scripts -->
   <script src="script.js"></script>
+  <script src="depth.js"></script>
 
 </body>
 </html>
