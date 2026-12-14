@@ -28,23 +28,23 @@ const LINKS = {
   x: 'https://x.com/c_inioluwa',
 };
 const PROJECTS = [
-  { id: 'echo', ref: 'U1', num: '01 / Founding Engineer', name: 'Echo Backend', org: 'Civic Tech', href: 'https://github.com/Cinioluwa/echo-backend',
-    blurb: 'Wrote the core backend from scratch. Designed it to handle heavy traffic without sweating, and wired up the CI/CD pipelines so we could actually ship fast.',
-    stack: 'TypeScript · Express · PostgreSQL · Redis · Socket.IO' },
-  { id: 'flight', ref: 'U2', num: '02 / IoT & Hardware', name: 'Flight Computer', org: 'Hardware', href: 'https://github.com/Cinioluwa/flight-computer',
-    blurb: "An IoT flight safety rig built with an ESP32. It grabs wheel-level density altitude and logs it via Wi-Fi so pilots aren't just guessing on takeoff.",
-    stack: 'C++ · ESP32 · Sensor Networks' },
+  { id: 'echo', ref: 'U1', num: '01 / Founding Engineer', name: 'Echo Backend', org: 'Civic Tech', href: 'https://echo-ng.com',
+    blurb: 'Students complain and nothing moves. I co-founded Echo out of the Hult Prize and wrote the backend from the first commit. The calls that mattered: hard data isolation per institution, four roles from student to super admin, and a cache that clears by organization so feeds stay current.',
+    stack: 'Node.js · PostgreSQL · Redis · Socket.IO' },
+  { id: 'flight', ref: 'U2', num: '02 / IoT & Hardware', name: 'Flight Computer', org: 'Hardware', href: '',
+    blurb: "Pilots shouldn't guess density altitude on takeoff. An ESP32 rig reads temperature, pressure and humidity where the wheels roll, turns them into density altitude and ends the screen with one word: SAFE or not.",
+    stack: 'C++ · ESP32 · Sensors' },
   { id: 'gemjudge', ref: 'U3', num: '03 / AI Automation', name: 'GemJudge', org: 'Ascension Cup', href: 'https://github.com/Cinioluwa/GemJudge',
-    blurb: "A deterministic scoring engine that grades Python code using Gemini's API. Took a painful 2-day judging cycle and crushed it into two hours.",
-    stack: 'Python · Gemini API · Hackathon' },
+    blurb: 'Judging a coding contest by hand took two days. I made every submission face the same tests, timings and output snapshots, so code that passes tests with broken logic still loses points. Two days became about two hours.',
+    stack: 'Python · Pytest · Gemini API' },
   { id: 'bookrec', ref: 'U4', num: '04 / ML Embeddings', name: 'Semantic Book Rec', org: 'AI / ML', href: 'https://github.com/Cinioluwa/semantic-book-recommender',
-    blurb: 'A recommendation engine using Sentence Transformers to generate semantic embeddings. It actually understands what readers mean, not just the keywords they type.',
+    blurb: 'Keyword search fails when two books share no words. Titles alone are too short to carry meaning, so I embed title and description together and rank by vector distance.',
     stack: 'Python · Flask · Sentence-Transformers' },
   { id: 'orangecart', ref: 'U6', num: '05 / Desktop App', name: 'Orange Cart', org: 'E-Commerce', href: 'https://github.com/Cinioluwa/orange-cart',
-    blurb: 'A JavaFX desktop e-commerce app. Wrote it with a live MySQL catalog and strict OOP rules just to prove a point in a coding duel with a friend.',
+    blurb: 'A friend built his shop in Python, so I built mine in Java. Products load from MySQL through a connection pool, and every slow operation runs off the UI thread so the app never freezes.',
     stack: 'Java · JavaFX · MySQL' },
-  { id: 'tripledots', ref: 'U7', num: '06 / Web Frontend', name: 'Tripledots', org: 'Website Lead', href: 'https://github.com/Cinioluwa/tripledots-website',
-    blurb: 'Led the total redesign of the company site. Took it from Figma to production, mentored the junior devs, and actually shipped it on time.',
+  { id: 'tripledots', ref: 'U7', num: '06 / Web Frontend', name: 'Tripledots', org: 'Website Lead', href: 'https://tripledots-website.vercel.app/',
+    blurb: 'Seven or eight developers, one company site. I split it into workstreams, set up the branch and review flow, and merged everything into one production build, Figma to live.',
     stack: 'HTML · CSS · JavaScript · Figma' },
 ];
 const DOMAIN = [
@@ -65,22 +65,22 @@ const TIMELINE = [
     text: 'SIWES internship. Led a team of 7 to 8 developers through the company website redesign and built a JavaFX e-commerce app.' },
   { id: 't-echo', year: '2025', code: 'ECHO', what: 'Founding Backend Engineer', org: 'Echo', role: 'Co-founder, founding backend engineer', period: 'Oct 2025 to now', see: 'echo',
     text: 'Designed and built the backend from scratch: architecture, database schema, realtime, CI/CD.' },
-  { id: 't-nnpc', year: '2026', code: 'NNPC', what: 'App Developer Intern', org: 'NNPC Limited', role: 'Application Developer (Intern)', period: 'Mar 2026, completed',
-    text: 'On site in Abuja. Full-stack developer and tech lead on an internal IT operations platform: a developer portal that tracks deployment status across teams in one place.' },
+  { id: 't-nnpc', year: '2026', code: 'NNPC', what: 'App Developer Intern', org: 'NNPC Limited', role: 'Application Developer (Intern)', period: 'Mar to Aug 2026',
+    text: 'On site in Abuja. Tech lead on Forge, an internal portal that shows what is deployed where. Made Unknown and Delegated real states so platforms that cannot be probed never show a fake green, and stopped a migration that would have dropped core production tables.' },
   { id: 't-rekodi', year: '2026', code: 'REKODI', what: 'Backend Engineer Intern', org: 'Rekodi', role: 'Backend engineer intern, intern cohort lead', period: 'Apr 2026 to now',
     text: 'Remote. Backend on a high-concurrency streaming and media app, and the lead among the intern cohort. Patched 9 access-control issues in a multi-tenancy audit, removed N+1 queries to bring core API responses under 50 ms, rebuilt a broken migration chain to get CI/CD green again, and introduced stacked PRs to the team.' },
 ];
 const TX = (i) => -52 + i * (104 / TIMELINE.length);
 const PERSON = {
   quote: 'tl;dr: I just want to build cool stuff that actually works.',
-  text: "I'm a Computer Engineering student who would rather ship a rough prototype on Thursday than talk about a polished one on Monday. I built a weather station because I didn't trust the local forecast. I automated a hackathon judging system because the old way was broken and I had a free weekend. The tools I build are the ones you stop noticing when they work.",
+  text: "I'm a developer who would rather ship a rough prototype on Thursday than talk about a polished one on Monday. Code is cheap now. What I'm proud of is the calls: a migration I refused to merge, a status I refused to fake, a tenant boundary I didn't trust until I tested it. I work across backend, hardware and ML, because the bugs that matter live where those parts meet.",
 };
 const SECTIONS = {
-  overview: { box: [[-64, 64, -42, 42, 2], [-40, 40, -38, -31, 9.5]], polar: 0.74, line: 'Welcome to the board. Everything here is wired to something.' },
-  work: { box: [[-37, 37, -30.5, 23.5, 3]], mbox: [[-17, 17, -26, 20, 3]], polar: 0.62, line: 'The Work. Shipped. Deployed. Trusted by actual organizations. Geometry approved.' },
-  domain: { box: [[37.5, 63, -27.5, 22.5, 2]], polar: 0.58, hBias: 0.6, line: 'The Domain. Tools used in production, not just listed on a résumé.' },
-  timeline: { box: [[-63, 60, 17.5, 41.5, 2]], dolly: [[[-63, -19, 17.5, 41.5, 2]], [[19, 60, 17.5, 41.5, 2]]], mdolly: [[[-59, -33, 18, 41.5, 2]], [[33, 59, 18, 41.5, 2]]], polar: 0.6, vBias: -1, line: 'The Timeline. A documented pattern of showing up and doing things.' },
-  person: { line: 'The Reveal. One developer. Whole product, ground up. No outsourcing. No raccoons.' },
+  overview: { box: [[-64, 64, -42, 42, 2], [-40, 40, -38, -31, 9.5]], polar: 0.74, line: 'Reviewing this board. Everything is wired to something. I checked.' },
+  work: { box: [[-37, 37, -30.5, 23.5, 3]], mbox: [[-17, 17, -26, 20, 3]], polar: 0.62, line: 'The Work. Each chip is a call he made, not a stack he used. Approved.' },
+  domain: { box: [[37.5, 63, -27.5, 22.5, 2]], polar: 0.58, hBias: 0.6, line: 'The Domain. nit: long list. Every tool here has been to production, so I will allow it.' },
+  timeline: { box: [[-63, 60, 17.5, 41.5, 2]], dolly: [[[-63, -19, 17.5, 41.5, 2]], [[19, 60, 17.5, 41.5, 2]]], mdolly: [[[-59, -33, 18, 41.5, 2]], [[33, 59, 18, 41.5, 2]]], polar: 0.6, vBias: -1, line: 'The Timeline. Merged, in order, since 2023. No force-pushes.' },
+  person: { line: 'The Reveal. LGTM. Ship it.' },
 };
 const GLYPHS = {"upm":2000,"asc":1968,"glyphs":{"C":{"a":980,"o":"M495 -20L495 -20Q269 -20 174 73Q78 166 73 382L73 382Q72 465 71 574Q70 683 70 801Q70 918 71 1028Q72 1137 73 1222L73 1222Q76 1405 176 1513Q275 1620 495 1620L495 1620Q711 1620 808 1528Q905 1435 911 1220L911 1220Q912 1187 912 1149Q912 1110 911 1072Q910 1033 909 1000L909 1000L609 1000Q610 1037 611 1088Q612 1138 612 1189Q612 1239 611 1276L611 1276Q610 1324 580 1350Q549 1376 495 1376L495 1376Q438 1376 407 1350Q375 1324 373 1276L373 1276Q369 1171 368 1049Q366 927 366 800Q366 673 368 552Q369 430 373 326L373 326Q375 277 407 251Q438 224 495 224L495 224Q554 224 586 251Q618 277 619 326L619 326Q620 362 621 413Q621 463 621 514Q620 564 619 600L619 600L919 600Q921 552 921 491Q921 430 919 382L919 382Q913 166 815 73Q716 -20 495 -20Z"},"O":{"a":993,"o":"M496 -20L496 -20Q276 -20 178 73Q79 166 74 382L74 382Q72 480 71 586Q70 692 70 801Q70 910 71 1016Q72 1122 74 1220L74 1220Q79 1435 178 1528Q276 1620 496 1620L496 1620Q717 1620 813 1528Q909 1435 916 1220L916 1220Q920 1120 922 1014Q924 908 924 800Q924 691 922 586Q920 480 916 382L916 382Q909 166 813 73Q717 -20 496 -20ZM496 224L496 224Q555 224 585 251Q615 277 616 326L616 326Q621 428 623 550Q625 672 625 801Q625 930 623 1052Q621 1174 616 1276L616 1276Q615 1324 584 1350Q553 1376 496 1376L496 1376Q439 1376 408 1350Q376 1324 374 1276L374 1276Q370 1174 368 1052Q365 930 365 801Q365 672 368 550Q370 428 374 326L374 326Q376 277 408 251Q439 224 496 224Z"},"V":{"a":988,"o":"M736 0L252 0L20 1600L330 1600L448 798L466 264L522 264L540 798L658 1600L968 1600L736 0Z"},"E":{"a":816,"o":"M772 0L80 0L80 1600L772 1600L772 1336L380 1336L380 946L752 946L752 682L380 682L380 264L772 264L772 0Z"},"N":{"a":1086,"o":"M370 0L80 0L80 1600L514 1600L634 1090L744 264L796 264L740 914L716 1600L1006 1600L1006 0L550 0L430 524L348 1338L292 1338L344 614L370 0Z"},"A":{"a":956,"o":"M328 0L20 0L242 1600L714 1600L936 0L628 0L594 334L362 334L328 0ZM426 952L390 598L566 598L530 952L506 1336L450 1336L426 952Z"},"T":{"a":838,"o":"M569 0L269 0L269 1336L12 1336L12 1600L826 1600L826 1336L569 1336L569 0Z"},"D":{"a":990,"o":"M486 0L80 0L80 1600L486 1600Q711 1600 812 1505Q912 1409 916 1190L916 1190Q919 1051 920 926Q921 801 920 676Q919 551 916 412L916 412Q912 192 812 96Q711 0 486 0L486 0ZM380 1336L380 264L486 264Q549 264 582 293Q615 322 616 376L616 376Q619 483 621 589Q622 695 622 801Q622 907 621 1014Q619 1120 616 1226L616 1226Q615 1279 582 1308Q549 1336 486 1336L486 1336L380 1336Z"},"G":{"a":986,"o":"M498 -20L498 -20Q347 -20 256 21Q165 61 123 150Q81 238 76 382L76 382Q73 466 72 574Q70 681 70 795Q70 909 72 1015Q73 1121 76 1202L76 1202Q82 1354 126 1446Q169 1538 260 1579Q350 1620 498 1620L498 1620Q708 1620 805 1528Q901 1435 914 1220L914 1220Q917 1174 917 1111Q917 1047 914 1000L914 1000L614 1000Q617 1056 617 1139Q617 1221 614 1276L614 1276Q611 1324 581 1350Q551 1376 498 1376L498 1376Q440 1376 410 1350Q379 1324 376 1276L376 1276Q370 1171 367 1050Q364 928 364 801Q364 674 367 553Q370 431 376 326L376 326Q379 277 410 251Q440 224 498 224L498 224Q555 224 590 251Q624 277 628 326L628 326Q630 349 631 387Q631 424 631 462Q630 499 628 522L628 522L518 522L518 782L920 782Q925 691 924 583Q923 474 918 382L918 382Q908 166 811 73Q713 -20 498 -20Z"}}};
 
@@ -1411,10 +1411,10 @@ const EGGS = {
   name: ["That's my name. Don't wear it out.", 'The big letters are not glued down.'],
   life: ["Conway's Game of Life on an 8×8. It's alive.", 'Double-click the LED matrix.'],
   overclock: ['Overclocked. Warranty void.', 'Up, up, down, down...'],
-  hire: ['Good instinct.', 'Type a four-letter word. A nice one.'],
+  hire: ['Good instinct. Approved.', 'Type a four-letter word. A nice one.'],
   sudo: ['You are not in the sudoers file. This incident will be reported.', 'Ask for admin rights, terminal style.'],
   tour: ['Full tour. You now know more about me than LinkedIn does.', 'Visit every section.'],
-  sheets: ["Every datasheet. You're either hiring or very thorough.", 'Read every datasheet.'],
+  sheets: ["Every datasheet read. Most thorough reviewer I've had.", 'Read every datasheet.'],
   orb: ["You caught the tracer. It follows you around. It's not weird.", 'Catch the light that follows you.'],
   microscope: ['Microscope mode. Admire the solder joints.', 'Zoom all the way in.'],
   fid: ['Fiducial mark. Robots use these to find their way. You used one to find this.', 'Robots look for the shiny dots.'],
@@ -1661,7 +1661,7 @@ function stepIdle(now) {
   const next = PROJECTS.find((p) => !explored.has(p.id));
   const it = ITEMS.get(next ? next.id : 'next');
   orbTarget = it.obj.position;
-  voice(next ? `Haven't opened this one yet. ${next.name}.` : 'Seen it all? That empty slot at the end of the timeline is for your team.', { ms: 6000 });
+  voice(next ? `Unreviewed: ${next.name}.` : 'All reviewed. That empty slot at the end of the timeline is for your team.', { ms: 6000 });
 }
 
 /* little reactions */
@@ -1678,7 +1678,7 @@ function greet() {
   store.set('visited', true);
   const time = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   if (h < 5) voice(`It's ${time} and you're reading a portfolio. Respect.`, { ms: 5000 });
-  else if (first) voice("Hi. I'm the tracer. Click any chip and I'll follow.", { ms: 5000 });
+  else if (first) voice("Hi. I'm the tracer, and I review things. Click any chip and I'll follow.", { ms: 5000 });
   else voice(found.size ? `Welcome back. ${found.size} of ${EGG_N} eggs found so far.` : 'Welcome back. There are eggs on this board, you know.', { ms: 4500 });
 }
 console.log('%cTHE BOARD%c\nHi, fellow developer. The source is readable on purpose.\nThere are ' + EGG_N + ' easter eggs. Start by typing "hire" anywhere on the page.',
