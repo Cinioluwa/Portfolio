@@ -473,12 +473,12 @@
     if (!guideEl || !tooltipEl || !iconContainerEl) return;
 
     var sections = [
-      { id: 'hero',     text: 'Welcome. I rotate. I judge. I am the most consistent thing on this page.' },
-      { id: 'work',     text: 'The Work. Shipped. Deployed. Trusted by actual organizations. Geometry approved.' },
-      { id: 'domain',   text: 'The Domain. Tools used in production — not just listed on a résumé.' },
-      { id: 'timeline', text: 'The Timeline. A documented pattern of showing up and doing things.' },
-      { id: 'reveal',   text: 'The Reveal. One developer. Whole product, ground up. No outsourcing. No raccoons.' },
-      { id: 'stack',    text: 'The Board. Five layers. Take it apart, put it back, walk in.' }
+      { id: 'hero',     text: "Reviewing this portfolio. I'll leave comments as you scroll." },
+      { id: 'work',     text: 'The Work. Each card is a call he made, not a stack he used. Approved.' },
+      { id: 'domain',   text: "The Domain. nit: long list. Every tool here has been to production, so I'll allow it." },
+      { id: 'timeline', text: 'The Timeline. Merged, in order, since 2023. No force-pushes.' },
+      { id: 'reveal',   text: 'The Reveal. LGTM. Ship it.' },
+      { id: 'stack',    text: "The Board. Five layers. Take it apart. I'll wait for CI." }
     ];
 
     var currentSection = '';

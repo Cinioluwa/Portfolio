@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Covenant Adeogo — Backend Engineer</title>
-  <meta name="description" content="Covenant Adeogo builds backend systems, AI integrations, and full-lifecycle products. Backend Engineer. 500L. Abuja, Nigeria.">
+  <title>Covenant Adeogo | Backend &amp; Systems Engineer</title>
+  <meta name="description" content="Covenant Adeogo, backend and systems engineer. Tech lead on internal platform tooling, co-founder of Echo. Works across backend, embedded hardware and ML.">
   <meta name="author" content="Covenant Adeogo">
   <meta name="google-site-verification" content="wd5vH59VLB0QTiaoPIOPbvv23ZjXDEy5nEcPx9YbwpY" />
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Covenant Adeogo — Backend Engineer">
-  <meta property="og:description" content="Backend systems, AI integrations, full-lifecycle engineering.">
+  <meta property="og:title" content="Covenant Adeogo | Backend &amp; Systems Engineer">
+  <meta property="og:description" content="Backend and systems engineer. I make the calls that keep production standing.">
   <meta property="og:image" content="https://covenantadeogo.vercel.app/images/user.jpg">
   <meta property="og:url" content="https://covenantadeogo.vercel.app/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:creator" content="@c_inioluwa">
-  <meta name="twitter:title" content="Covenant Adeogo — Backend Engineer">
+  <meta name="twitter:title" content="Covenant Adeogo | Backend &amp; Systems Engineer">
   <meta name="twitter:image" content="https://covenantadeogo.vercel.app/images/user.jpg">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://covenantadeogo.vercel.app/">
@@ -43,16 +43,16 @@
     "image": "https://covenantadeogo.vercel.app/images/user.jpg",
     "sameAs": [
       "https://github.com/Cinioluwa",
-      "https://linkedin.com/in/covenant-a-b87988260/",
+      "https://linkedin.com/in/covenantadeogo/",
       "https://x.com/c_inioluwa"
     ],
-    "jobTitle": "Backend Engineer",
-    "description": "Covenant Adeogo is a Backend Engineer who builds systems from the ground up, specializing in high-volume data transactions, AI integrations, and full-lifecycle engineering.",
+    "jobTitle": "Backend & Systems Engineer",
+    "description": "Covenant Adeogo is a backend and systems engineer: tech lead on internal platform tooling, co-founder of Echo, working across backend, embedded hardware and ML.",
     "alumniOf": {
       "@type": "CollegeOrUniversity",
       "name": "Covenant University"
     },
-    "knowsAbout": ["Backend Development", "Node.js", "Docker", "Python", "C++", "System Architecture"]
+    "knowsAbout": ["Backend Development", "Multi-tenant Systems", "System Architecture", "Embedded Systems", "Machine Learning", "Node.js", "PostgreSQL"]
   }
   </script>
 </head>
@@ -78,9 +78,7 @@
 
   <!-- CTA pill -->
   <nav id="cta" aria-label="Quick links">
-    Backend Engineer
-    <span aria-hidden="true">·</span>
-    500L
+    Backend &amp; Systems
     <span aria-hidden="true">·</span>
     Abuja
     <span aria-hidden="true">·</span>
@@ -96,9 +94,9 @@
     <canvas id="three-canvas" aria-hidden="true"></canvas>
 
     <!-- Accessible name for screen readers -->
-    <h1 class="visually-hidden">Covenant Adeogo — Backend Engineer</h1>
+    <h1 class="visually-hidden">Covenant Adeogo, Backend &amp; Systems Engineer</h1>
 
-    <p id="tagline">I build things from the ground up. Backend first, but I'll ship the whole product if I have to.</p>
+    <p id="tagline">I build backends and make the calls that keep them standing. Backend first, but I'll ship the whole product if I have to.</p>
     <div id="scroll-cue" aria-hidden="true">
       <span>scroll</span>
       <div id="scroll-line"></div>
@@ -118,56 +116,71 @@
       </div>
 
       <div class="projects">
-        <article class="project" data-href="https://github.com/Cinioluwa/echo-backend" tabindex="0" id="project-echo">
-          <div class="project-num">01 / FOUNDING ENGINEER</div>
-          <h3 class="project-name">ECHO BACKEND</h3>
-          <div class="project-org">Civic Tech</div>
-          <p class="project-blurb">Wrote the core backend from scratch. Designed it to handle heavy traffic without sweating, and wired up the CI/CD pipelines so we could actually ship fast.</p>
-          <span class="project-stack">Node.js · Docker · Express · PostgreSQL</span>
-          <i class="project-arrow" aria-hidden="true">↗</i>
+        <article class="project" tabindex="0" id="project-forge">
+          <div class="project-num">01 / TECH LEAD</div>
+          <h3 class="project-name">FORGE</h3>
+          <div class="project-org">Internal platform, NNPC</div>
+          <p class="project-blurb">There was no single place to see what was deployed where, across several platforms. I lead the four-person team building one view of them. Some platforms can't be probed, so I made "Unknown" and "Delegated" real states instead of faking a green light. Along the way I stopped a migration that would have dropped core production tables.</p>
+          <span class="project-stack">Next.js · PostgreSQL · BullMQ</span>
         </article>
 
-        <article class="project" data-href="https://github.com/Cinioluwa/flight-computer" tabindex="0" id="project-flight">
-          <div class="project-num">02 / IOT &amp; HARDWARE</div>
-          <h3 class="project-name">FLIGHT COMPUTER</h3>
-          <div class="project-org">Hardware</div>
-          <p class="project-blurb">An IoT flight safety rig built with an ESP32. It grabs wheel-level density altitude and logs it via Wi-Fi so pilots aren't just guessing on takeoff.</p>
-          <span class="project-stack">C++ · ESP32 · Sensor Networks</span>
+        <article class="project" tabindex="0" id="project-tenancy">
+          <div class="project-num">02 / BACKEND, REMOTE</div>
+          <h3 class="project-name">MULTI-TENANT BACKEND</h3>
+          <div class="project-org">Rekodi, remote</div>
+          <p class="project-blurb">I audited tenant isolation and found 9 ways one tenant could change another tenant's data. Patched all 9. When a bad "full-reset" migration corrupted CI, I wrote the incremental SQL by hand to get builds green again. Then cut core API responses under 50 ms by killing N+1 queries.</p>
+          <span class="project-stack">TypeScript · PostgreSQL · Drizzle</span>
+        </article>
+
+        <article class="project" data-href="https://echo-ng.com" tabindex="0" id="project-echo">
+          <div class="project-num">03 / CO-FOUNDER</div>
+          <h3 class="project-name">ECHO</h3>
+          <div class="project-org">Civic Tech</div>
+          <p class="project-blurb">Students complain and nothing moves. I co-founded Echo out of the Hult Prize and wrote the backend from the first commit. The calls that mattered: hard data isolation per institution, four roles from student to super admin, and a cache that clears by organization so feeds stay current. Then a spin-off, Reverb, with no login at all.</p>
+          <span class="project-stack">Node.js · PostgreSQL · Redis · Socket.IO</span>
           <i class="project-arrow" aria-hidden="true">↗</i>
         </article>
 
         <article class="project" data-href="https://github.com/Cinioluwa/GemJudge" tabindex="0" id="project-gemjudge">
-          <div class="project-num">03 / AI AUTOMATION</div>
+          <div class="project-num">04 / AI AUTOMATION</div>
           <h3 class="project-name">GEM&shy;JUDGE</h3>
           <div class="project-org">Ascension Cup</div>
-          <p class="project-blurb">A deterministic scoring engine that grades Python code using Gemini's API. Took a painful 2-day judging cycle and crushed it into two hours.</p>
-          <span class="project-stack">Python · Gemini API · Hackathon</span>
+          <p class="project-blurb">Judging a coding contest by hand took two days. I made every submission face the same tests, timings and output snapshots, so code that passes tests with broken logic still loses points. Gemini explains each score. Two days became about two hours for 28+ entrants.</p>
+          <span class="project-stack">Python · Pytest · Gemini API</span>
           <i class="project-arrow" aria-hidden="true">↗</i>
         </article>
 
+        <article class="project" tabindex="0" id="project-flight">
+          <div class="project-num">05 / IOT &amp; HARDWARE</div>
+          <h3 class="project-name">FLIGHT COMPUTER</h3>
+          <div class="project-org">Hardware</div>
+          <p class="project-blurb">Pilots shouldn't guess density altitude on takeoff. An ESP32 rig reads temperature, pressure and humidity where the wheels roll, turns them into density altitude and ends the screen with one word: SAFE or not. Readings log over Wi-Fi.</p>
+          <span class="project-stack">C++ · ESP32 · Sensors</span>
+        </article>
+
         <article class="project" data-href="https://github.com/Cinioluwa/semantic-book-recommender" tabindex="0" id="project-book-rec">
-          <div class="project-num">04 / ML EMBEDDINGS</div>
+          <div class="project-num">06 / ML EMBEDDINGS</div>
           <h3 class="project-name">SEMANTIC BOOK REC</h3>
           <div class="project-org">AI / ML</div>
-          <p class="project-blurb">A recommendation engine using Sentence Transformers to generate semantic embeddings. It actually understands what readers mean, not just the keywords they type.</p>
+          <p class="project-blurb">Keyword search fails when two books share no words. Titles alone are too short to carry meaning, so I embed title and description together and rank by vector distance.</p>
           <span class="project-stack">Python · Flask · Sentence-Transformers</span>
           <i class="project-arrow" aria-hidden="true">↗</i>
         </article>
 
         <article class="project" data-href="https://github.com/Cinioluwa/orange-cart" tabindex="0" id="project-orange-cart">
-          <div class="project-num">05 / DESKTOP APP</div>
+          <div class="project-num">07 / DESKTOP APP</div>
           <h3 class="project-name">ORANGE CART</h3>
           <div class="project-org">E-Commerce</div>
-          <p class="project-blurb">A JavaFX desktop e-commerce app. Wrote it with a live MySQL catalog and strict OOP rules just to prove a point in a coding duel with a friend.</p>
+          <p class="project-blurb">A friend built his shop in Python, so I built mine in Java. Products load from MySQL through a connection pool, and every slow operation runs off the UI thread so the app never freezes.</p>
           <span class="project-stack">Java · JavaFX · MySQL</span>
           <i class="project-arrow" aria-hidden="true">↗</i>
         </article>
 
-        <article class="project" data-href="https://github.com/Cinioluwa/tripledots-website" tabindex="0" id="project-tripledots">
-          <div class="project-num">06 / WEB FRONTEND</div>
+        <article class="project" data-href="https://tripledots-website.vercel.app/" tabindex="0" id="project-tripledots">
+          <div class="project-num">08 / TEAM LEAD</div>
           <h3 class="project-name">TRIPLE&shy;DOTS</h3>
           <div class="project-org">Website Lead</div>
-          <p class="project-blurb">Led the total redesign of the company site. Took it from Figma to production, mentored the junior devs, and actually shipped it on time.</p>
+          <p class="project-blurb">Seven or eight developers, one company site. I split it into workstreams, set up the branch and review flow, and merged everything into one production build, Figma to live.</p>
           <span class="project-stack">HTML · CSS · JavaScript · Figma</span>
           <i class="project-arrow" aria-hidden="true">↗</i>
         </article>
@@ -189,25 +202,30 @@
         <div class="capability">
           <span class="cap-index">01</span>
           <span class="cap-name">BACKEND</span>
-          <span class="cap-tools">Node.js · Python · Java · REST · GraphQL</span>
+          <span class="cap-tools">Multi-tenant APIs · auth · data isolation · Node.js · PostgreSQL</span>
         </div>
         <div class="capability">
           <span class="cap-index">02</span>
-          <span class="cap-name">INFRA</span>
-          <span class="cap-tools">Docker · CI/CD · Linux · Deployment · Provisioning</span>
+          <span class="cap-name">RELIABILITY</span>
+          <span class="cap-tools">Migrations that don't drop prod · CI that stays green · sub-50 ms APIs</span>
         </div>
         <div class="capability">
           <span class="cap-index">03</span>
-          <span class="cap-name">AI</span>
-          <span class="cap-tools">Gemini · Embeddings · Automation pipelines · LLM integration</span>
+          <span class="cap-name">SYSTEMS</span>
+          <span class="cap-tools">Status models for what you can't probe · queues · webhooks · caching</span>
         </div>
         <div class="capability">
           <span class="cap-index">04</span>
           <span class="cap-name">HARDWARE</span>
-          <span class="cap-tools">ESP32 · IoT · Sensor networks · Proteus · Embedded</span>
+          <span class="cap-tools">ESP32 · PIC · VHDL on FPGA · sensors</span>
         </div>
         <div class="capability">
           <span class="cap-index">05</span>
+          <span class="cap-name">ML</span>
+          <span class="cap-tools">5G mmWave beam prediction · embeddings · LLM judging</span>
+        </div>
+        <div class="capability">
+          <span class="cap-index">06</span>
           <span class="cap-name">FRONTEND</span>
           <span class="cap-tools">When nobody else will</span>
         </div>
@@ -221,7 +239,17 @@
 
         <div class="t-entry">
           <span class="t-year">2026</span>
-          <span class="t-what">Application Developer (Intern)</span>
+          <span class="t-what">Back-End Lead</span>
+          <span class="t-org">GDG on Campus CU</span>
+        </div>
+        <div class="t-entry">
+          <span class="t-year">2026</span>
+          <span class="t-what">Backend Engineer Intern</span>
+          <span class="t-org">Rekodi</span>
+        </div>
+        <div class="t-entry">
+          <span class="t-year">2026</span>
+          <span class="t-what">Application Developer Intern</span>
           <span class="t-org">NNPC Limited</span>
         </div>
         <div class="t-entry">
@@ -230,14 +258,14 @@
           <span class="t-org">Echo</span>
         </div>
         <div class="t-entry">
-          <span class="t-year">2024</span>
-          <span class="t-what">Advisory Division Lead</span>
-          <span class="t-org">Divergence</span>
-        </div>
-        <div class="t-entry">
           <span class="t-year">2025</span>
           <span class="t-what">Software Eng Intern</span>
           <span class="t-org">Tripledots Technologies</span>
+        </div>
+        <div class="t-entry">
+          <span class="t-year">2024</span>
+          <span class="t-what">Advisory Division Lead</span>
+          <span class="t-org">Divergence</span>
         </div>
         <div class="t-entry">
           <span class="t-year">2024</span>
@@ -267,11 +295,11 @@
           </div>
 
           <p class="reveal-text">
-            I'm a Computer Engineering student who would rather ship a rough prototype on Thursday
-            than talk about a polished one on Monday. I built a weather station because I didn't
-            trust the local forecast. I automated a hackathon judging system because the old way
-            was broken and I had a free weekend. The tools I build are the ones you stop
-            noticing when they work.
+            I'm a developer who would rather ship a rough prototype on Thursday than talk about a
+            polished one on Monday. Code is cheap now. What I'm proud of
+            is <em>the calls</em>: a migration I refused to merge, a status I refused to fake, a tenant
+            boundary I didn't trust until I tested it. I work across backend, hardware and ML,
+            because the bugs that matter live where those parts meet.
           </p>
 
           <div class="reveal-cta">
@@ -281,7 +309,7 @@
             <span class="cta-sep" aria-hidden="true">·</span>
             <a href="https://github.com/Cinioluwa" target="_blank" rel="noopener">GitHub</a>
             <span class="cta-sep" aria-hidden="true">·</span>
-            <a href="https://linkedin.com/in/covenant-a-b87988260/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://linkedin.com/in/covenantadeogo/" target="_blank" rel="noopener">LinkedIn</a>
             <span class="cta-sep" aria-hidden="true">·</span>
             <a href="https://x.com/c_inioluwa" target="_blank" rel="noopener">X</a>
           </div>
@@ -298,10 +326,10 @@
               height="453"
               loading="lazy"
             >
-            <img class="photo-layer photo-bg" src="images/layers/user-bg.webp" alt="" aria-hidden="true" width="531" height="895" loading="lazy" decoding="async">
-            <img class="photo-layer photo-subject" src="images/layers/user-subject.webp" alt="" aria-hidden="true" width="531" height="895" loading="lazy" decoding="async">
+            <img class="photo-layer photo-bg" src="images/layers/user-bg.webp" alt="" aria-hidden="true" width="600" height="800" loading="lazy" decoding="async">
+            <img class="photo-layer photo-subject" src="images/layers/user-subject.webp" alt="" aria-hidden="true" width="600" height="800" loading="lazy" decoding="async">
           </div>
-          <p class="profile-photo-caption">Covenant Adeogo, 2025</p>
+          <p class="profile-photo-caption">Covenant Adeogo, 2026</p>
         </div>
 
       </div>
@@ -338,7 +366,7 @@
   </main>
 
   <footer>
-    <p>Covenant Adeogo — 2025</p>
+    <p>Covenant Adeogo, 2026</p>
     <p>Built from the ground up.</p>
   </footer>
 
@@ -353,12 +381,13 @@
   </nav>
 
   <span class="visually-hidden" style="display:none">
-    Built by Covenant Adeogo, Backend Engineer, Abuja Nigeria, 500L Computer Engineering.
+    Built by Covenant Adeogo, Backend and Systems Engineer.
   </span>
 
   <!-- Scripts -->
   <script src="script.js"></script>
   <script src="depth.js"></script>
+  <script src="blob.js"></script>
 
 </body>
 </html>

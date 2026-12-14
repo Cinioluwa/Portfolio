@@ -352,3 +352,23 @@
 @media (prefers-reduced-motion: reduce) {
   .photo-layer { display: none; }
 }
+
+/* ─── Amorphous portrait frame (blob.js) ─── */
+.blob-on .photo-frame { background: transparent; }
+.blob-on.profile-photo-wrap { position: relative; }
+.blob-on.profile-photo-wrap::before { display: none; } /* grain would show as a rectangle */
+.blob-ink {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+.blob-ink path {
+  fill: none;
+  stroke: rgba(242,236,224,0.55);
+  stroke-width: 1.4px;
+  stroke-linejoin: round;
+}

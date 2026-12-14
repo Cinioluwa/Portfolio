@@ -374,7 +374,7 @@ export const DATASHEETS = {
     role: 'Team lead, software engineering intern',
     period: 'Aug to Sep 2025',
     status: 'Shipped',
-    links: [{ label: 'GitHub', href: 'https://github.com/Cinioluwa/tripledots-website' }],
+    links: [{ label: 'Live site', href: 'https://tripledots-website.vercel.app/' }],
     summary: 'The Tripledots Technologies website redesign, built during my SIWES internship. I led a team of 7 to 8 developers: split the site into workstreams, set up the branch and review flow, merged everything into one production build, and wrote most of the commits.',
     features: [
       'Protected main branch, dev for integration, one feature branch per developer and task',
