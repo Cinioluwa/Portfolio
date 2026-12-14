@@ -355,6 +355,7 @@
 
 /* ─── Amorphous portrait frame (blob.js) ─── */
 .blob-on .photo-frame { background: transparent; }
+.blob-on.profile-photo-wrap { position: relative; }
 .blob-on.profile-photo-wrap::before { display: none; } /* grain would show as a rectangle */
 .blob-ink {
   position: absolute;
