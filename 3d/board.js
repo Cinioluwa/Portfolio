@@ -24,7 +24,7 @@ const LINKS = {
   resume: BASE + 'Resume.pdf',
   mail: 'mailto:adeogocovenant@gmail.com',
   github: 'https://github.com/Cinioluwa',
-  linkedin: 'https://linkedin.com/in/covenant-a-b87988260/',
+  linkedin: 'https://linkedin.com/in/covenantadeogo/',
   x: 'https://x.com/c_inioluwa',
 };
 const PROJECTS = [
