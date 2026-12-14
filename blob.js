@@ -36,17 +36,19 @@
   inkPath.setAttribute('vector-effect', 'non-scaling-stroke');
   ink.appendChild(inkPath); wrap.appendChild(ink);
 
-  var N = 11;
+  var N = 13;
   var pts = [];
   for (var i = 0; i < N; i++) {
     pts.push({
       a: (i / N) * Math.PI * 2 - Math.PI / 2,
       f1: 0.35 + Math.random() * 0.35, p1: Math.random() * 6.28,
       f2: 0.9 + Math.random() * 0.6,  p2: Math.random() * 6.28,
-      jag: (Math.random() - 0.5) * 0.07, // fixed irregularity, the hand-drawn part
+      jag: (Math.random() - 0.5) * 0.16 + (i % 4 === 1 ? -0.07 : 0), // fixed irregularity, the hand-drawn part
       push: 0, vel: 0                     // spring state for the pointer bulge
     });
   }
+  // never bite into the head: the top of the frame stays full
+  pts.forEach(function (p) { if (Math.sin(p.a) < -0.8) p.jag = Math.max(p.jag, 0); });
 
   var mouse = { x: 0.5, y: 0.5, near: 0 };
   var wobble = 0, lastY = scrollY, t0 = performance.now();
@@ -78,11 +80,11 @@
     var out = [];
     for (var i = 0; i < N; i++) {
       var p = pts[i], tt = t - lag;
-      var breathe = 0.045 * Math.sin(tt * p.f1 + p.p1) + 0.02 * Math.sin(tt * p.f2 + p.p2);
+      var breathe = 0.06 * Math.sin(tt * p.f1 + p.p1) + 0.025 * Math.sin(tt * p.f2 + p.p2);
       var shake = wobble * 0.05 * Math.sin(tt * 7 + p.p2 * 3);
-      var r = 0.455 * base(p.a) * (1 + p.jag + breathe + shake + p.push) * scale;
+      var r = 0.45 * base(p.a) * (1 + p.jag + breathe + shake + p.push) * scale;
       var x = 0.5 + Math.cos(p.a) * r;
-      var y = 0.5 + Math.sin(p.a) * r / ASPECT;
+      var y = 0.5 + Math.sin(p.a) * r;
       out.push([Math.min(0.995, Math.max(0.005, x)), Math.min(0.995, Math.max(0.005, y))]);
     }
     return out;
@@ -101,11 +103,11 @@
   }
 
   function step(dt) {
-    var ma = Math.atan2((mouse.y - 0.5) * ASPECT, mouse.x - 0.5);
+    var ma = Math.atan2(mouse.y - 0.5, mouse.x - 0.5);
     for (var i = 0; i < N; i++) {
       var p = pts[i];
       var diff = Math.atan2(Math.sin(p.a - ma), Math.cos(p.a - ma));
-      var target = mouse.near * 0.14 * Math.exp(-(diff * diff) / 0.5) - mouse.near * 0.03;
+      var target = mouse.near * 0.2 * Math.exp(-(diff * diff) / 0.5) - mouse.near * 0.03;
       // underdamped spring: it overshoots a little, which reads as soft
       p.vel += (target - p.push) * 90 * dt - p.vel * 9 * dt;
       p.push += p.vel * dt;
